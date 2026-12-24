@@ -13,7 +13,33 @@
 | 영상 제작 키트(video-kit) | 제작 순서, 점검표, 자막·음량 도구 | 없음. 재배포 금지라 `kit/`에 각자 풀어서 씀 |
 | [콘티 작업실](https://n-lifescience.github.io/conti-studio/) | 컷마다 대사와 화면을 보며 고치기 | 없음. 웹에서 열어 씀(PC의 크롬·엣지·웨일) |
 | ChatGPT(Codex CLI) | 배경, 소품 등 모든 그림 | 없음. `npm i -g @openai/codex` |
-| Remotion(`engine/`) | 사진·글씨·음악을 합쳐 영상으로 만들기 | 의존성 목록만 있음. 렌더 코드는 아직 없음 |
+| Remotion(`engine/`) | 사진·글씨를 합쳐 정지 화면과 MP4로 만들기 | 있음 |
+
+## 새 영상 만들기
+
+```
+videos/<이름>/
+  video.jsx            이 영상만의 디자인(화면 구성, 글꼴, 움직임)
+  script/V1.json       대사·편지 줄
+  conti/V1.json        컷 목록(콘티 작업실 형식)
+  media/pages/         ChatGPT가 그린 배경(저장소에 올림)
+  media/photos/        사진(올리지 않음)
+  out/                 정지 화면, 완성 영상(올리지 않음)
+```
+
+```bash
+npm --prefix engine install
+```
+
+```bash
+node engine/render.mjs videos/<이름> stills 1.5 8 20
+```
+
+```bash
+node engine/render.mjs videos/<이름> video
+```
+
+나레이션 녹음을 합치는 기능은 아직 없습니다.
 
 ## 올리지 않는 것
 

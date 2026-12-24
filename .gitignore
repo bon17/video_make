@@ -3,8 +3,9 @@
 *.zip
 
 # 학생 얼굴·목소리가 담길 수 있는 자료와 결과물
-/videos/*/media/
-/videos/*/photos/
+/videos/*/media/*
+!/videos/*/media/pages/
+!/videos/*/media/sample/
 /videos/*/audio/
 /videos/*/stills/
 /videos/*/out/

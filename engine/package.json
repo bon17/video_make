@@ -2,7 +2,7 @@
   "name": "video-engine",
   "private": true,
   "type": "module",
-  "description": "영상 렌더용 의존성 목록(렌더 코드는 아직 없음)",
+  "description": "콘티와 video.jsx 를 읽어 정지 화면과 MP4 를 만드는 렌더 엔진",
   "dependencies": {
     "@remotion/bundler": "4.0.551",
     "@remotion/renderer": "4.0.551",
@@ -10,5 +10,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.551"
+  },
+  "scripts": {
+    "test": "node --test"
   }
 }
