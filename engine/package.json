@@ -4,6 +4,8 @@
   "type": "module",
   "description": "콘티와 video.jsx 를 읽어 정지 화면과 MP4 를 만드는 렌더 엔진",
   "dependencies": {
+    "@fontsource/gaegu": "5.3.1",
+    "@fontsource/nanum-pen-script": "5.3.1",
     "@remotion/bundler": "4.0.551",
     "@remotion/renderer": "4.0.551",
     "pretendard": "1.3.9",

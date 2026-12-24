@@ -1,0 +1,43 @@
+[
+ {
+  "n": 1,
+  "display": "스물두 장의 사진, 스물두 줄의 편지",
+  "role": "narrator",
+  "hold": 3.8
+ },
+ {
+  "n": 2,
+  "display": "우리가 처음 만난 날, 기억나니?",
+  "role": "narrator"
+ },
+ {
+  "n": 3,
+  "display": "졌는데도 너희가 제일 크게 웃었지.",
+  "role": "narrator"
+ },
+ {
+  "n": 4,
+  "display": "사진을 고르는데 자꾸 웃음이 났어.",
+  "role": "narrator"
+ },
+ {
+  "n": 5,
+  "display": "벌써 창밖에 눈이 오네.",
+  "role": "narrator"
+ },
+ {
+  "n": 6,
+  "display": "일 년 동안 고마웠어.",
+  "role": "narrator"
+ },
+ {
+  "n": 7,
+  "display": "잘 가, 투투.",
+  "role": "narrator"
+ },
+ {
+  "n": 8,
+  "display": "선생님이",
+  "role": "narrator"
+ }
+]

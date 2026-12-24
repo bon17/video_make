@@ -23,3 +23,9 @@ test("작업실에서 고친 대사와 그림 나오는 시각을 반영한다",
   assert.equal(v.cuts[0].els[0].time, v.lines[1].start);
   assert.equal(v.cuts[0].els[1].time, 0);
 });
+test("hold 를 적은 줄만 더 오래 머문다", () => {
+  const plain = schedule(script, { cuts: [{ from: 1 }] }), held = schedule([{ ...script[0], hold: 9 }, ...script.slice(1)], { cuts: [{ from: 1 }] });
+  assert.ok(held.lines[0].end > plain.lines[0].end + 5);
+  const len = (l) => l.end - l.start;
+  assert.ok(Math.abs(len(held.lines[1]) - len(plain.lines[1])) < 1e-9);
+});

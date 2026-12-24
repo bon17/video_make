@@ -1,0 +1,178 @@
+{
+ "conti": 1,
+ "id": "V1",
+ "title": "To. 투투",
+ "shape": "wide",
+ "promise": "일 년의 사진을 보며 선생님의 마지막 편지를 읽는다",
+ "thumb": "media/pages/title.png",
+ "paths": {
+  "script": "script/{id}.json",
+  "timeline": "conti/{id}-timeline.json",
+  "public": "media",
+  "stills": "stills/{id}"
+ },
+ "bgm": [],
+ "lineEdits": {},
+ "tail": 1.5,
+ "cuts": [
+  {
+   "id": "c1",
+   "from": 1,
+   "kind": "photo",
+   "bg": "pages/title.png",
+   "layout": "title",
+   "els": [],
+   "plan": "제목. 선생님 책상 위 편지 봉투",
+   "memo": "",
+   "status": ""
+  },
+  {
+   "id": "c2",
+   "from": 2,
+   "kind": "photo",
+   "bg": "pages/spring.png",
+   "layout": "page",
+   "els": [
+    {
+     "t": "img",
+     "src": "sample/1.png",
+     "pos": [
+      960,
+      430
+     ],
+     "h": 640,
+     "rot": -2
+    }
+   ],
+   "plan": "봄. 사진 한 장을 크게",
+   "memo": "",
+   "status": ""
+  },
+  {
+   "id": "c3",
+   "from": 3,
+   "kind": "photo",
+   "bg": "pages/summer.png",
+   "layout": "page",
+   "els": [
+    {
+     "t": "img",
+     "src": "sample/2.png",
+     "pos": [
+      635,
+      380
+     ],
+     "h": 430,
+     "rot": -4
+    },
+    {
+     "t": "img",
+     "src": "sample/3.png",
+     "pos": [
+      1285,
+      440
+     ],
+     "h": 430,
+     "rot": 3,
+     "at": 3.35
+    }
+   ],
+   "plan": "여름. 가로 사진 두 장",
+   "memo": "",
+   "status": ""
+  },
+  {
+   "id": "c4",
+   "from": 4,
+   "kind": "photo",
+   "bg": "pages/autumn.png",
+   "layout": "page",
+   "els": [
+    {
+     "t": "img",
+     "src": "sample/4.png",
+     "pos": [
+      556,
+      400
+     ],
+     "h": 460,
+     "rot": -3
+    },
+    {
+     "t": "img",
+     "src": "sample/5.png",
+     "pos": [
+      960,
+      440
+     ],
+     "h": 460,
+     "rot": 2,
+     "at": 4.25
+    },
+    {
+     "t": "img",
+     "src": "sample/6.png",
+     "pos": [
+      1364,
+      400
+     ],
+     "h": 460,
+     "rot": -1.5,
+     "at": 4.5
+    }
+   ],
+   "plan": "가을. 세로 사진 세 장",
+   "memo": "",
+   "status": ""
+  },
+  {
+   "id": "c5",
+   "from": 5,
+   "kind": "photo",
+   "bg": "pages/winter.png",
+   "layout": "page",
+   "els": [
+    {
+     "t": "img",
+     "src": "sample/7.png",
+     "pos": [
+      740,
+      430
+     ],
+     "h": 510,
+     "rot": -2.5
+    },
+    {
+     "t": "img",
+     "src": "sample/8.png",
+     "pos": [
+      1336,
+      440
+     ],
+     "h": 510,
+     "rot": 3,
+     "at": 5.35
+    }
+   ],
+   "plan": "겨울. 가로 한 장과 세로 한 장",
+   "memo": "",
+   "status": ""
+  },
+  {
+   "id": "c6",
+   "from": 6,
+   "kind": "photo",
+   "bg": "pages/closing.png",
+   "layout": "closing",
+   "els": [],
+   "plan": "마지막. 열린 봉투와 새봄",
+   "memo": "",
+   "status": ""
+  }
+ ],
+ "pace": {
+  "perChar": 0.15,
+  "hold": 2.2,
+  "min": 4.4
+ }
+}
