@@ -1,0 +1,19 @@
+# 제작 키트(video-kit): 재배포 금지 라이선스라 공개 저장소에 올리지 않는다
+/kit/
+*.zip
+
+# 학생 얼굴·목소리가 담길 수 있는 자료와 결과물
+/videos/*/media/
+/videos/*/photos/
+/videos/*/audio/
+/videos/*/stills/
+/videos/*/out/
+.history/
+
+# 설치 파일, 비밀값
+node_modules/
+.venv/
+__pycache__/
+.env
+.env.*
+.DS_Store
