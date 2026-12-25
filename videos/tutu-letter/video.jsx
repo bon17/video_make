@@ -49,6 +49,7 @@ const Pic = ({ e, i, d }) => {
 };
 
 /** 새 화면(M)의 한 조각. at~end 동안만 보인다. t: f 화면 가득 / p 흰 테두리 / s 흐르는 띠 / w 위에서 아래로 훑는 창 / box 지금 보는 곳 표시
+ *  still: 붙은 뒤 움직이지 않는 틀. 그 위에 테두리 없는 f를 겹쳐 틀은 그대로 두고 사진만 바꾼다
  *  mv: a~b 프레임 동안 x·y·s(크기)가 움직인다. an: cut 바로 / fade 서서히 / drop 위에서 툭 */
 const Shot = ({ e, i }) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig();
@@ -64,14 +65,14 @@ const Shot = ({ e, i }) => {
   );
   const src = e.clip ? staticFile(`clip/${e.clip}/${pad(Math.min(e.n - 1, Math.max(0, g)))}.jpg`) : staticFile(e.src);
   if (e.t === "p") {
-    const q = e.at < 0 ? 1 : spring({ frame: g, fps, config: { damping: 17, stiffness: 170 } });
-    const live = interpolate(g, [0, 130], [0.965, 1], clamp);      // 붙은 뒤에도 멈추지 않고 아주 조금씩 다가온다 (제 크기를 넘지 않아 잘리지 않는다)
+    const q = e.at < 0 || e.still ? 1 : spring({ frame: g, fps, config: { damping: 17, stiffness: 170 } });
+    const live = e.still ? 1 : interpolate(g, [0, 130], [0.965, 1], clamp);      // 붙은 뒤에도 멈추지 않고 아주 조금씩 다가온다 (제 크기를 넘지 않아 잘리지 않는다)
     return <Img src={src} style={{ position: "absolute", left: x, top: y, width: e.w, height: e.h, boxSizing: "border-box", border: "14px solid #fff", boxShadow: "0 8px 26px #0007",
-      opacity: e.at <= 0 ? 1 : interpolate(g, [0, 3], [0, 1], clamp), transform: `translateY(${(1 - q) * -120}px) rotate(${e.r + (1 - q) * (i % 2 ? 7 : -7)}deg) scale(${live * (1 + (1 - q) * 0.22)})` }} />;
+      opacity: e.at <= 0 ? 1 : interpolate(g, [0, e.still ? e.fi : 3], [0, 1], clamp), transform: `translateY(${(1 - q) * -120}px) rotate(${e.r + (1 - q) * (i % 2 ? 7 : -7)}deg) scale(${live * (1 + (1 - q) * 0.22)})` }} />;
   }
   const dy = e.an === "drop" && e.at > 0 ? interpolate(g, [0, 9], [-1080, 0], ease) : 0;
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: e.w, height: e.h, boxSizing: "border-box", overflow: "hidden", opacity: o, transform: dy ? `translateY(${dy}px)` : undefined, ...(e.t === "s" && { border: "8px solid #fff", boxShadow: "0 5px 16px #0005" }) }}>
+    <div style={{ position: "absolute", left: x, top: y, width: e.w, height: e.h, boxSizing: "border-box", overflow: "hidden", opacity: o, transform: dy ? `translateY(${dy}px)` : e.r ? `rotate(${e.r}deg)` : undefined, ...(e.t === "s" && { border: "8px solid #fff", boxShadow: "0 5px 16px #0005" }) }}>
       <Img src={src} style={{ width: "100%", height: "100%", display: "block", transformOrigin: m?.o, transform: s === 1 ? undefined : `scale(${s})` }} />
     </div>
   );
