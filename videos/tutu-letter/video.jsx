@@ -10,6 +10,8 @@ const ease = { ...clamp, easing: Easing.out(Easing.cubic) };
 const pad = (n) => String(n).padStart(4, "0");
 const FONT = "Gaegu2, " + [...Array(9).keys()].map((i) => `KleeH${i}`).join(", ");
 
+const SONG = [...Array(40).keys()].map((i) => `Song${i}`).join(", ") + ", serif";      // 편지 속 노래 가사
+
 /** 왼쪽부터 한 글자씩 펜으로 쓰듯 나타난다. a=시작 프레임, n=다 쓰는 데 걸리는 프레임 */
 const Written = ({ text, a, n, style }) => {
   const f = useCurrentFrame();
@@ -133,9 +135,9 @@ const Letter = ({ letter }) => {
           <div key={i} style={{ position: "absolute", inset: 0, padding: "20px 40px 84px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", textAlign: "center",
             font: `700 ${p.fs}px/1.27 ${FONT}`, letterSpacing: "-.03em", color: INK, opacity: last ? 1 : interpolate(f, [p.e - 9, p.e - 1], [1, 0], clamp) }}>
             {p.lines.map((l, j) => {
-              const from = l.t.startsWith("From"), small = l.g === 2;      // 작은 글씨로 덧붙이는 한 줄
+              const from = l.k === "from", song = l.k === "song", small = l.g === 2;      // small: 작은 글씨로 덧붙이는 한 줄
               return <div key={j} style={{ whiteSpace: "pre", fontKerning: "none", opacity: interpolate(f, [l.a, l.a + 10], [0, 1], clamp),      // 한 줄씩 한 번에 뜬다
-                marginTop: from ? 44 : small ? 40 : l.g ? (p.news ? 36 : 26) : 0, ...(from && { textAlign: "right", paddingRight: 140 }), ...(small && { fontSize: 54, letterSpacing: "-.03em", wordSpacing: "-.12em" }) }}>{l.t}</div>;
+                marginTop: song ? (l.g ? 20 : 0) : from ? (l.g ? 44 : 0) : small ? 40 : l.g ? (p.news ? 36 : 26) : 0, ...(from && { textAlign: "right", paddingRight: 110, fontSize: 112 }), ...(song && { font: `700 122px/1.42 ${SONG}`, letterSpacing: 0 }), ...(small && { fontSize: 54, letterSpacing: "-.03em", wordSpacing: "-.12em" }) }}>{l.t}</div>;
             })}
           </div>
         );
@@ -144,12 +146,12 @@ const Letter = ({ letter }) => {
   );
 };
 
-export default function Video({ scenes, caps, letter, xf, han }) {
+export default function Video({ scenes, caps, letter, xf, han, song }) {
   const f = useCurrentFrame(), { durationInFrames } = useVideoConfig();
   const [ready] = React.useState(() => delayRender("글꼴"));
   React.useEffect(() => {
     const load = (name, file) => new FontFace(name, `url(${staticFile(file)})`, { weight: "700" }).load().then((x) => document.fonts.add(x));
-    Promise.all([load("Gaegu2", "fonts/Gaegu.ttf"), ...han.map((h, i) => load(`KleeH${i}`, h))]).then(() => continueRender(ready));
+    Promise.all([load("Gaegu2", "fonts/Gaegu.ttf"), ...han.map((h, i) => load(`KleeH${i}`, h)), ...song.map((h, i) => load(`Song${i}`, h))]).then(() => continueRender(ready));
   }, []);
   const end = interpolate(f, [durationInFrames - 40, durationInFrames - 4], [0, 1], clamp);
   return (
