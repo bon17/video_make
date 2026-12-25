@@ -133,9 +133,9 @@ const Letter = ({ letter }) => {
           <div key={i} style={{ position: "absolute", inset: 0, padding: "20px 40px 84px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", textAlign: "center",
             font: `700 ${p.fs}px/1.27 ${FONT}`, letterSpacing: "-.03em", color: INK, opacity: last ? 1 : interpolate(f, [p.e - 9, p.e - 1], [1, 0], clamp) }}>
             {p.lines.map((l, j) => {
-              const from = l.t.startsWith("From");
+              const from = l.t.startsWith("From"), small = l.g === 2;      // 작은 글씨로 덧붙이는 한 줄
               return <div key={j} style={{ whiteSpace: "pre", fontKerning: "none", opacity: interpolate(f, [l.a, l.a + 10], [0, 1], clamp),      // 한 줄씩 한 번에 뜬다
-                marginTop: from ? 44 : l.g ? (p.news ? 36 : 26) : 0, ...(from && { textAlign: "right", paddingRight: 140 }) }}>{l.t}</div>;
+                marginTop: from ? 44 : small ? 40 : l.g ? (p.news ? 36 : 26) : 0, ...(from && { textAlign: "right", paddingRight: 140 }), ...(small && { fontSize: 54, letterSpacing: "-.03em", wordSpacing: "-.12em" }) }}>{l.t}</div>;
             })}
           </div>
         );
