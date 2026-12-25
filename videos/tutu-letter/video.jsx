@@ -130,14 +130,14 @@ const Letter = ({ letter }) => {
       <Img src={staticFile("letter.jpg")} style={{ position: "absolute", width: 1920, height: 1080 }} />
       {letter.pages.map((p, i) => {
         if (f < p.s || f >= p.e) return null;
-        const last = i === letter.pages.length - 1;
+        const last = i === letter.pages.length - 1, full = p.lines.length > 5, gap = full ? 22 : p.news ? 36 : 26;      // full: 줄이 많은 화면은 촘촘하게
         return (
           <div key={i} style={{ position: "absolute", inset: 0, padding: "20px 40px 84px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", textAlign: "center",
-            font: `700 ${p.fs}px/1.27 ${FONT}`, letterSpacing: "-.03em", color: INK, opacity: last ? 1 : interpolate(f, [p.e - 9, p.e - 1], [1, 0], clamp) }}>
+            font: `700 ${p.fs}px/${full ? 1.2 : 1.27} ${FONT}`, letterSpacing: "-.03em", color: INK, opacity: last ? 1 : interpolate(f, [p.e - 9, p.e - 1], [1, 0], clamp) }}>
             {p.lines.map((l, j) => {
               const from = l.k === "from", song = l.k === "song", small = l.g === 2;      // small: 작은 글씨로 덧붙이는 한 줄
               return <div key={j} style={{ whiteSpace: "pre", fontKerning: "none", opacity: interpolate(f, [l.a, l.a + 10], [0, 1], clamp),      // 한 줄씩 한 번에 뜬다
-                marginTop: song ? (l.g ? 20 : 0) : from ? (l.g ? 44 : 0) : small ? 40 : l.g ? (p.news ? 36 : 26) : 0, ...(from && { textAlign: "right", paddingRight: 110, fontSize: 112 }), ...(song && { font: `700 122px/1.42 ${SONG}`, letterSpacing: 0 }), ...(small && { fontSize: 54, letterSpacing: "-.03em", wordSpacing: "-.12em" }) }}>{l.t}</div>;
+                marginTop: song ? (l.g ? 20 : 0) : from ? (l.g ? (full ? gap : 44) : 0) : small ? 40 : l.g ? gap : 0, ...(from && { textAlign: "right", paddingRight: 110, fontSize: Math.min(112, p.fs) }), ...(song && { font: `700 ${p.lines.length < 3 ? 134 : 122}px/1.42 ${SONG}`, letterSpacing: 0 }), ...(small && { fontSize: 54, letterSpacing: "-.03em", wordSpacing: "-.12em" }) }}>{l.t}</div>;
             })}
           </div>
         );
