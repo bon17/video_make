@@ -67,7 +67,7 @@ const Shot = ({ e, i }) => {
   if (e.t === "p") {
     const q = e.at < 0 || e.still ? 1 : spring({ frame: g, fps, config: { damping: 17, stiffness: 170 } });
     const live = e.still ? 1 : interpolate(g, [0, 130], [0.965, 1], clamp);      // 붙은 뒤에도 멈추지 않고 아주 조금씩 다가온다 (제 크기를 넘지 않아 잘리지 않는다)
-    return <Img src={src} style={{ position: "absolute", left: x, top: y, width: e.w, height: e.h, boxSizing: "border-box", border: "14px solid #fff", boxShadow: "0 8px 26px #0007",
+    return <Img src={src} style={{ position: "absolute", left: x, top: y, width: e.w, height: e.h, boxSizing: "border-box", border: e.nb ? 0 : "14px solid #fff", boxShadow: "0 8px 26px #0007",
       opacity: e.at <= 0 ? 1 : interpolate(g, [0, e.still ? e.fi : 3], [0, 1], clamp), transform: `translateY(${(1 - q) * -120}px) rotate(${e.r + (1 - q) * (i % 2 ? 7 : -7)}deg) scale(${live * (1 + (1 - q) * 0.22)})` }} />;
   }
   const dy = e.an === "drop" && e.at > 0 ? interpolate(g, [0, 9], [-1080, 0], ease) : 0;
