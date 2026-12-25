@@ -1,4 +1,4 @@
-// 투투에게 보내는 편지: 편지지 위에 사진이 한 장씩 놓이고, 아래 종이띠에 글이 써진다. 끝에는 편지지에 편지가 써진다.
+// 투투에게 보내는 편지: 편지지 위에 사진이 한 장씩 놓이고, 아래 종이띠에 글이 써진다. 끝에는 편지지에 편지가 한 줄씩 뜬다.
 // 무엇을 언제 보여 줄지는 media/plan.json(공개 저장소에 올리지 않음)이 정하고, 여기서는 움직임과 모양만 정한다.
 import React from "react";
 import { AbsoluteFill, Easing, Img, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
@@ -134,7 +134,8 @@ const Letter = ({ letter }) => {
             font: `700 ${p.fs}px/1.27 ${FONT}`, letterSpacing: "-.03em", color: INK, opacity: last ? 1 : interpolate(f, [p.e - 9, p.e - 1], [1, 0], clamp) }}>
             {p.lines.map((l, j) => {
               const from = l.t.startsWith("From");
-              return <Written key={j} text={l.t} a={l.a - letter.s} n={l.n} style={{ marginTop: from ? 44 : l.g ? (p.news ? 36 : 26) : 0, ...(from && { textAlign: "right", paddingRight: 140 }) }} />;
+              return <div key={j} style={{ whiteSpace: "pre", fontKerning: "none", opacity: interpolate(f, [l.a, l.a + 10], [0, 1], clamp),      // 한 줄씩 한 번에 뜬다
+                marginTop: from ? 44 : l.g ? (p.news ? 36 : 26) : 0, ...(from && { textAlign: "right", paddingRight: 140 }) }}>{l.t}</div>;
             })}
           </div>
         );
