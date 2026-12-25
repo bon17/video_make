@@ -48,6 +48,34 @@ const Pic = ({ e, i, d }) => {
   );
 };
 
+/** 새 화면(M)의 한 조각. at~end 동안만 보인다. t: f 화면 가득 / p 흰 테두리 / s 흐르는 띠 / w 위에서 아래로 훑는 창 / box 지금 보는 곳 표시
+ *  mv: a~b 프레임 동안 x·y·s(크기)가 움직인다. an: cut 바로 / fade 서서히 / drop 위에서 툭 */
+const Shot = ({ e, i }) => {
+  const f = useCurrentFrame(), { fps } = useVideoConfig();
+  if (f < e.at || f >= (e.end ?? 1e6)) return null;
+  const m = e.mv, k = (v) => interpolate(f, [m.a, Math.max(m.a + 1, m.b)], v, m.lin ? clamp : { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const x = m?.x ? k(m.x) : e.x, y = m?.y && e.t !== "w" ? k(m.y) : e.y, s = m?.s ? k(m.s) : 1, g = f - e.at;
+  const o = e.at <= 0 && e.an !== "fade" ? 1 : e.an === "fade" ? interpolate(g, [0, e.fi || 8], [0, 1], clamp) : 1;
+  if (e.t === "box") return <div style={{ position: "absolute", left: x, top: y, width: e.w, height: e.h, boxSizing: "border-box", border: `7px solid ${RED}`, borderRadius: 14, background: "#c23a2214", opacity: interpolate(g, [0, 10], [0, 1], clamp) }} />;
+  if (e.t === "w") return (
+    <div style={{ position: "absolute", left: x, top: y, width: e.w, height: e.h, boxSizing: "border-box", border: "14px solid #fff", boxShadow: "0 8px 26px #0007", overflow: "hidden" }}>
+      <Img src={staticFile(e.src)} style={{ display: "block", width: "100%", height: e.ih, transform: `translateY(${k(m.y)}px)` }} />
+    </div>
+  );
+  const src = e.clip ? staticFile(`clip/${e.clip}/${pad(Math.min(e.n - 1, Math.max(0, g)))}.jpg`) : staticFile(e.src);
+  if (e.t === "p") {
+    const q = e.at < 0 ? 1 : spring({ frame: g, fps, config: { damping: 17, stiffness: 170 } });
+    return <Img src={src} style={{ position: "absolute", left: x, top: y, width: e.w, height: e.h, boxSizing: "border-box", border: "14px solid #fff", boxShadow: "0 8px 26px #0007",
+      opacity: e.at <= 0 ? 1 : interpolate(g, [0, 3], [0, 1], clamp), transform: `translateY(${(1 - q) * -120}px) rotate(${e.r + (1 - q) * (i % 2 ? 7 : -7)}deg) scale(${1 + (1 - q) * 0.22})` }} />;
+  }
+  const dy = e.an === "drop" && e.at > 0 ? interpolate(g, [0, 9], [-1080, 0], ease) : 0;
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: e.w, height: e.h, boxSizing: "border-box", overflow: "hidden", opacity: o, transform: dy ? `translateY(${dy}px)` : undefined, ...(e.t === "s" && { border: "8px solid #fff", boxShadow: "0 5px 16px #0005" }) }}>
+      <Img src={src} style={{ width: "100%", height: "100%", display: "block", transformOrigin: m?.o, transform: s === 1 ? undefined : `scale(${s})` }} />
+    </div>
+  );
+};
+
 /** 제목: 챗GPT가 그린 선물 꼬리표가 왼쪽에서 살짝 흔들리며 들어온다 */
 const Title = ({ t }) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig();
@@ -80,7 +108,7 @@ const Praise = ({ pages, d }) => {
     return (
       <AbsoluteFill key={i} style={{ opacity: i ? interpolate(g, [0, 10], [0, 1], clamp) : 1 }}>
         <Img src={staticFile("letter.jpg")} style={{ position: "absolute", width: 1920, height: 1080 }} />
-        <Pic e={{ ...p, r: 0, at: -1 }} i={i} d={each} />
+        {p.els ? <Sequence from={s} layout="none">{p.els.map((e, j) => <Shot key={j} e={e} i={j} />)}</Sequence> : <Pic e={{ ...p, r: 0, at: -1 }} i={i} d={each} />}
         {p.q.map(([n, q], j) => {
           const o = interpolate(g, [8 + j * 14, 16 + j * 14], [0, 1], clamp);
           return <div key={j} style={{ ...STRIP, top: 812 + j * 87, height: 80, lineHeight: "78px", padding: "0 54px", font: `700 55px/78px ${FONT}`, boxShadow: "0 5px 16px #0005", opacity: o,
@@ -95,14 +123,14 @@ const Scene = ({ z, first }) => {
   const f = useCurrentFrame(), d = z.d;
   const o = first ? 1 : interpolate(f, [0, 12], [0, 1], clamp);
   const paper = z.els.some((e) => e.t === "p") && z.type !== "W";
-  const zoom = z.type === "D" || z.id === 2071 ? 1 : z.type === "W" ? interpolate(f, [0, d], [1.06, 1]) : paper ? interpolate(f, [0, d], [1, 1 + Math.min(0.03, d * 0.00012)]) : 1;
+  const zoom = z.type === "D" || z.type === "M" || z.id === 2071 ? 1 : z.type === "W" ? interpolate(f, [0, d], [1.06, 1]) : paper ? interpolate(f, [0, d], [1, 1 + Math.min(0.03, d * 0.00012)]) : 1;
   let els = z.els;
   // 세로로 긴 표는 위에서 아래로 천천히 내려간다
   if (z.id === 2071) els = els.map((e) => ({ ...e, at: -1, y: interpolate(f, [30, d - 24], [40, 1080 - 170 - e.h], { ...clamp, easing: Easing.inOut(Easing.sin) }) }));
   return (
     <AbsoluteFill style={{ opacity: o, background: PAPER }}>
       <Img src={staticFile(z.bg)} style={{ position: "absolute", width: 1920, height: 1080 }} />
-      <AbsoluteFill style={{ transform: `scale(${zoom})` }}>{els.map((e, i) => <Pic key={i} e={e} i={i} d={d} />)}</AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${zoom})` }}>{els.map((e, i) => (z.type === "M" ? <Shot key={i} e={e} i={i} /> : <Pic key={i} e={e} i={i} d={d} />))}</AbsoluteFill>
       {z.type === "Q" && <Praise pages={z.pages} d={d} />}
       {z.type === "T" && <Text items={z.text} box={{ left: 0, width: 1920, top: 0, height: 1010 }} size={108} lh={1.27} gap={26} from={36} speed={2.9} />}
       {z.type === "D" && <Text items={z.text} box={{ left: 90, width: 1060, top: 150, height: 880 }} size={88} lh={1.5} gap={90} from={30} speed={4.2} />}
